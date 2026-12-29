@@ -1,8 +1,11 @@
 import java.util.ArrayList;
 
-/** Assignment 2 - Online Examination System, subject area #21. */
+// ===== Main class =====
+// Demonstrates every required feature of the Online Examination System.
 public class Main {
+    // Runs the sample exam and demonstrates inheritance, polymorphism, data operations, and object methods.
     public static void main(String[] args) {
+        // ===== Creating questions and inheritance =====
         System.out.println("========== 1. CREATING QUESTIONS (INHERITANCE) ==========");
         Question q1 = new Question("Which keyword creates a new object?", "new", 2);
         Question q2 = new Question("What is the default value of an int field?", "0");
@@ -21,6 +24,7 @@ public class Main {
         System.out.println(q6);
         System.out.println(q7);
 
+        // ===== Polymorphism and dynamic binding =====
         System.out.println();
         System.out.println("========== 2. POLYMORPHISM ==========");
         Question polymorphicQuestion = new MultipleChoiceQuestion("Which keyword creates an object?", "B", 3,
@@ -28,6 +32,7 @@ public class Main {
         System.out.println("Question variable contains: " + polymorphicQuestion.getType());
         System.out.println("Answer B is correct: " + polymorphicQuestion.isCorrect("b"));
 
+        // ===== Exam creation and data pool =====
         System.out.println();
         System.out.println("========== 3. CREATING EXAM AND ADDING QUESTIONS ==========");
         Exam exam = new Exam("Java Basics Exam", 90, 60);
@@ -46,6 +51,7 @@ public class Main {
             System.out.println(question.getType() + " | sample answer check: " + question.isCorrect("B"));
         }
 
+        // ===== Candidate registration =====
         System.out.println();
         System.out.println("========== 4. REGISTERING CANDIDATES ==========");
         Candidate c1 = new Candidate("Aigerim Sadykova", "aigerim@astanait.edu.kz");
@@ -61,6 +67,7 @@ public class Main {
         exam.registerCandidate(new Candidate("Another Aigerim", "aigerim@astanait.edu.kz"));
         exam.printCandidates();
 
+        // ===== Taking the exam =====
         System.out.println();
         System.out.println("========== 5. TAKING THE EXAM ==========");
         String[][] allAnswers = {
@@ -78,6 +85,7 @@ public class Main {
                     candidateArray[i].getScore(), exam.getMaxScore(), exam.getPercent(candidateArray[i]), result);
         }
 
+        // ===== Searching =====
         System.out.println();
         System.out.println("========== 6. SEARCHING ==========");
         Candidate found = exam.findCandidateByEmail("timur@astanait.edu.kz");
@@ -86,6 +94,7 @@ public class Main {
         System.out.println("Questions containing 'keyword':");
         for (Question question : exam.searchQuestions("keyword")) System.out.println("  " + question);
 
+        // ===== Filtering =====
         System.out.println();
         System.out.println("========== 7. FILTERING ==========");
         System.out.println("Passed candidates:");
@@ -95,6 +104,7 @@ public class Main {
         System.out.println("Questions worth at least 2 points:");
         for (Question question : exam.getQuestionsWithMinPoints(2)) System.out.println("  " + question);
 
+        // ===== Sorting =====
         System.out.println();
         System.out.println("========== 8. SORTING ==========");
         System.out.println("Candidates before score sorting:");
@@ -111,6 +121,7 @@ public class Main {
         System.out.println("Questions by points (lowest first):");
         exam.printQuestions();
 
+        // ===== equals and hashCode contract =====
         System.out.println();
         System.out.println("========== 9. EQUALS() AND HASHCODE() ==========");
         Candidate candidateCopy = new Candidate("Aigerim Sadykova", "aigerim@astanait.edu.kz", 99);
@@ -123,6 +134,7 @@ public class Main {
         System.out.println("q1 == openCopy: " + (q1 == openCopy));
         System.out.println("q1.equals(openCopy): " + q1.equals(openCopy));
 
+        // ===== Encapsulation and data abstraction =====
         System.out.println();
         System.out.println("========== 10. ENCAPSULATION ==========");
         q1.setPoints(0);
